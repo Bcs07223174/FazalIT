@@ -1,0 +1,1 @@
+export function roi(x){const n=(v,max)=>Number.isFinite(v)?Math.max(0,Math.min(max,v)):0;const missed=Math.round(n(x.monthlyEnquiries,100000)*n(x.missedRatePercent,100)/100),recovered=Math.round(missed*n(x.recoveryRatePercent,100)/100),monthly=Math.round(recovered*n(x.closeRatePercent,100)/100*n(x.avgDealValueAed,100000000));return {missed,recovered,monthly,annual:monthly*12}}
